@@ -30,6 +30,27 @@ const upgrades = [
     baseRate: 90,
     description: "Turns guild hype into permanent power.",
   },
+  {
+    id: "harvesters",
+    name: "Void Harvesters",
+    baseCost: 18500,
+    baseRate: 380,
+    description: "Fractures rifts and extracts dimensional shards.",
+  },
+  {
+    id: "temporal",
+    name: "Temporal Anchors",
+    baseCost: 72000,
+    baseRate: 1420,
+    description: "Bends time to accelerate all expedition cycles.",
+  },
+  {
+    id: "nexus",
+    name: "Nexus Architects",
+    baseCost: 280000,
+    baseRate: 5200,
+    description: "Constructs the heart of your realm. Ultimate power.",
+  },
 ];
 
 const rankTitles = [
@@ -57,6 +78,9 @@ const defaultState = {
     miners: 0,
     raiders: 0,
     citadel: 0,
+    harvesters: 0,
+    temporal: 0,
+    nexus: 0,
   },
 };
 
