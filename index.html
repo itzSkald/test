@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#111827" />
+    <meta
+      name="description"
+      content="Riftbound is a mobile-first idle MMO prototype with expeditions, guild raids, offline rewards, and world-boss progression."
+    />
+    <title>Riftbound - Idle MMO</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css?v=3" />
+  </head>
+  <body>
+    <canvas id="riftCanvas" aria-hidden="true"></canvas>
+
+    <main class="app-shell">
+      <section class="topbar" aria-label="Player profile">
+        <div>
+          <p class="eyebrow">Season 01 / Shadowwake</p>
+          <h1>Riftbound</h1>
+        </div>
+        <button class="icon-button" id="claimOfflineButton" type="button" aria-label="Claim offline loot">
+          <span class="icon-spark" aria-hidden="true"></span>
+        </button>
+      </section>
+
+      <section class="hero-panel" aria-label="Current character">
+        <div class="hero-art" aria-hidden="true">
+          <div class="rift-orbit"></div>
+          <div class="avatar-core">
+            <span></span>
+          </div>
+          <div class="blade blade-left"></div>
+          <div class="blade blade-right"></div>
+        </div>
+
+        <div class="hero-copy">
+          <p class="status-pill" id="worldStatus">World boss wakes soon</p>
+          <h2 id="rankTitle">Rift Initiate</h2>
+          <p id="playerLine">Command a guild, raid while idle, and snowball your realm.</p>
+        </div>
+
+        <div class="resource-grid" aria-label="Resources">
+          <div>
+            <span>Gold</span>
+            <strong id="goldValue">0</strong>
+          </div>
+          <div>
+            <span>Echoes</span>
+            <strong id="echoValue">0</strong>
+          </div>
+          <div>
+            <span>Power</span>
+            <strong id="powerValue">1</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="action-strip" aria-label="Primary actions">
+        <button class="primary-action" id="tapButton" type="button">
+          <span>Strike Rift</span>
+          <strong id="tapGain">+1 gold</strong>
+        </button>
+        <button class="secondary-action" id="boostButton" type="button">
+          <span>Hype Surge</span>
+          <strong id="boostLabel">Ready</strong>
+        </button>
+      </section>
+
+      <section class="live-card" aria-label="World boss">
+        <div class="section-title">
+          <div>
+            <p class="eyebrow">Global event</p>
+            <h3>Void Titan</h3>
+          </div>
+          <span id="bossTimer">03:00</span>
+        </div>
+        <div class="boss-row">
+          <div class="boss-sigil" aria-hidden="true">
+            <span></span>
+          </div>
+          <div class="boss-copy">
+            <div class="progress-shell">
+              <div id="bossBar"></div>
+            </div>
+            <p id="bossLine">Deal damage to climb the realm board before the timer resets.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="tabs" aria-label="Game sections">
+        <button class="tab active" data-tab="expeditions" type="button">Expeditions</button>
+        <button class="tab" data-tab="guild" type="button">Guild</button>
+        <button class="tab" data-tab="shop" type="button">Shop</button>
+      </section>
+
+      <section class="panel active" id="expeditionsPanel" aria-label="Expeditions">
+        <div class="upgrade-list" id="upgradeList"></div>
+      </section>
+
+      <section class="panel" id="guildPanel" aria-label="Guild">
+        <div class="guild-header">
+          <div>
+            <p class="eyebrow">Guild</p>
+            <h3>Lisbon Nightwatch</h3>
+          </div>
+          <button class="compact-button" id="guildButton" type="button">Rally</button>
+        </div>
+        <div class="feed" id="guildFeed"></div>
+      </section>
+
+      <section class="panel" id="shopPanel" aria-label="Shop">
+        <div class="shop-grid">
+          <button class="shop-item" id="starterPackButton" type="button">
+            <span>Founder's Cache</span>
+            <strong>Prototype reward</strong>
+            <small>Claim once for a launch-day dopamine hit.</small>
+          </button>
+          <button class="shop-item" id="skinButton" type="button">
+            <span>Neon Banner</span>
+            <strong>250 echoes</strong>
+            <small>Cosmetic prestige for guild flex.</small>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="app.js?v=3"></script>
+  </body>
+</html>
