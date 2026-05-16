@@ -525,8 +525,150 @@ h3 {
   }
 }
 
+.quests-section {
+  display: grid;
+  gap: 14px;
+}
+
+.quests-list {
+  display: grid;
+  gap: 10px;
+}
+
+.quest-card {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  align-items: center;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  transition: background 0.2s ease;
+}
+
+.quest-card.completed {
+  opacity: 0.6;
+  background: rgba(87, 230, 183, 0.08);
+}
+
+.quest-card > div {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px;
+  align-items: center;
+  min-width: 0;
+}
+
+.quest-icon {
+  font-size: 1.4rem;
+}
+
+.quest-card p {
+  font-weight: 600;
+}
+
+.quest-card strong {
+  color: var(--gold);
+  font-size: 0.84rem;
+}
+
+.quest-button {
+  min-width: 70px;
+  min-height: 38px;
+  padding: 8px 10px;
+  background: rgba(87, 230, 183, 0.2);
+  border: 1px solid var(--mint);
+  border-radius: 6px;
+  color: var(--mint);
+  font-weight: 800;
+  font-size: 0.75rem;
+}
+
+.quest-button:disabled {
+  background: rgba(87, 230, 183, 0.08);
+  opacity: 0.6;
+}
+
+.prestige-card {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  align-items: center;
+  padding: 14px;
+  border: 2px solid var(--gold);
+  border-radius: 8px;
+  background: linear-gradient(135deg, rgba(248, 199, 93, 0.12), rgba(255, 255, 255, 0.04));
+}
+
+.prestige-desc {
+  color: var(--muted);
+  font-size: 0.84rem;
+  margin-top: 4px;
+  line-height: 1.4;
+}
+
+.prestige-card .eyebrow {
+  color: var(--gold);
+}
+
+.prestige-card h4 {
+  margin: 0;
+  font-weight: 900;
+}
+
+.cosmetics-grid {
+  display: grid;
+  gap: 10px;
+}
+
+.cosmetic-item {
+  border: 1px solid var(--line);
+  background: linear-gradient(135deg, rgba(95, 215, 255, 0.08), rgba(87, 230, 183, 0.06)) !important;
+}
+
+.cosmetic-item.owned {
+  border-color: var(--mint);
+  background: linear-gradient(135deg, rgba(87, 230, 183, 0.14), rgba(87, 230, 183, 0.08)) !important;
+}
+
+.synergies-section {
+  margin-bottom: 16px;
+}
+
+.synergies-grid {
+  display: grid;
+  gap: 8px;
+}
+
+.synergy-card {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4px;
+  padding: 10px 12px;
+  border: 1px solid rgba(87, 230, 183, 0.3);
+  border-radius: 6px;
+  background: linear-gradient(135deg, rgba(87, 230, 183, 0.12), rgba(95, 215, 255, 0.08));
+}
+
+.synergy-names {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--mint);
+}
+
+.synergy-card strong {
+  color: var(--cyan);
+  font-size: 0.78rem;
+}
+
 @media (min-width: 700px) {
   .app-shell {
     padding-top: 28px;
+  }
+  
+  .tabs {
+    grid-template-columns: repeat(4, 1fr);
   }
 }

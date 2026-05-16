@@ -93,12 +93,43 @@
 
       <section class="tabs" aria-label="Game sections">
         <button class="tab active" data-tab="expeditions" type="button">Expeditions</button>
+        <button class="tab" data-tab="quests" type="button">Quests</button>
         <button class="tab" data-tab="guild" type="button">Guild</button>
         <button class="tab" data-tab="shop" type="button">Shop</button>
       </section>
 
       <section class="panel active" id="expeditionsPanel" aria-label="Expeditions">
+        <div class="synergies-section" id="synergiesSection" style="display: none;">
+          <div class="section-title">
+            <div>
+              <p class="eyebrow">Bonuses</p>
+              <h3>Active Synergies</h3>
+            </div>
+          </div>
+          <div class="synergies-grid" id="synergiesGrid"></div>
+        </div>
         <div class="upgrade-list" id="upgradeList"></div>
+      </section>
+
+      <section class="panel" id="questsPanel" aria-label="Daily Quests">
+        <div class="quests-section">
+          <div class="section-title">
+            <div>
+              <p class="eyebrow">Daily</p>
+              <h3>Quests</h3>
+            </div>
+            <span id="questResets">Resets in...</span>
+          </div>
+          <div class="quests-list" id="questsList"></div>
+          <div class="prestige-card">
+            <div>
+              <p class="eyebrow">Prestige Level: <span id="prestigeLevel">0</span></p>
+              <h4>Eternal Reset</h4>
+              <p class="prestige-desc">Reset your progress to gain permanent multipliers. Multiplier: <strong id="prestigeMult">100%</strong></p>
+            </div>
+            <button class="compact-button" id="prestigeButton" type="button">Prestige Now</button>
+          </div>
+        </div>
       </section>
 
       <section class="panel" id="guildPanel" aria-label="Guild">
@@ -119,11 +150,7 @@
             <strong>Prototype reward</strong>
             <small>Claim once for a launch-day dopamine hit.</small>
           </button>
-          <button class="shop-item" id="skinButton" type="button">
-            <span>Neon Banner</span>
-            <strong>250 echoes</strong>
-            <small>Cosmetic prestige for guild flex.</small>
-          </button>
+          <div class="cosmetics-grid" id="cosmeticsGrid"></div>
         </div>
       </section>
     </main>
